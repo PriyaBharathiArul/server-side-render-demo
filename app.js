@@ -2,6 +2,8 @@ import express from 'express';
 import path from 'path';
 import cookieParser from 'cookie-parser';
 import logger from 'morgan';
+import routerInfo from './routes/info.js';
+
 
 import usersRouter from './routes/users.js';
 
@@ -20,5 +22,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/users', usersRouter);
+app.use('/info', routerInfo);
+
 
 export default app;
